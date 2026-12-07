@@ -1,4 +1,5 @@
-
+permissions:
+  contents: write
 name: Testar scraper ge Fluminense
 
 on:
@@ -28,7 +29,15 @@ jobs:
 
       - name: Gerar feed RSS
         run: python gerar_rss.py
-
+      - name: Salvar XML no repositorio
+        run: |
+          git config user.name "Podio RSS"
+          git config user.email "rss@users.noreply.github.com"
+          git add docs/feeds/fluminense.xml
+          git diff --cached --quiet || (
+            git commit -m "Atualiza RSS Fluminense"
+            git push
+          )
       - name: Salvar XML gerado
         uses: actions/upload-artifact@v4
         with:
