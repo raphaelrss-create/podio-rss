@@ -8,6 +8,7 @@ from scrapers.ge_fluminense import descobrir_noticias as noticias_fluminense
 from scrapers.ge_flamengo import descobrir_noticias as noticias_flamengo
 from scrapers.ge_botafogo import descobrir_noticias as noticias_botafogo
 from scrapers.ge_vasco import descobrir_noticias as noticias_vasco
+from scrapers.ferj import descobrir_noticias as noticias_ferj
 
 
 CLUBES = [
@@ -34,6 +35,12 @@ CLUBES = [
         "arquivo": "vasco",
         "site": "https://ge.globo.com/futebol/times/vasco/",
         "coletor": noticias_vasco
+    },
+        {
+        "nome": "FERJ",
+        "arquivo": "ferj",
+        "site": "https://www.fferj.com.br/noticias",
+        "coletor": noticias_ferj
     }
 ]
 
