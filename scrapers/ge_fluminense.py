@@ -31,11 +31,11 @@ def descobrir_noticias():
         dominio = urlparse(url).hostname
         titulo = link.get_text(" ", strip=True)
 
-        if (
-            dominio == "ge.globo.com"
-            and "/noticia/" in url
-            and len(titulo) > 12
-        ):
+       if (
+    dominio == "ge.globo.com"
+    and "/futebol/times/fluminense/noticia/" in url
+    and len(titulo) > 12
+):
             noticias[url] = titulo
 
     return noticias
