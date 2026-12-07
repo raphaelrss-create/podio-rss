@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "Podio RSS"
           git config user.email "rss@users.noreply.github.com"
-          git add docs/feeds/fluminense.xml
+          git add docs/feeds/*.xml
           git diff --cached --quiet || (
             git commit -m "Atualiza RSS Fluminense"
             git push
