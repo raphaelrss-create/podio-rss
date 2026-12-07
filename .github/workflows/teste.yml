@@ -25,3 +25,13 @@ jobs:
       
       - name: Testar leitura da matéria
         run: python scrapers/teste_materia.py
+
+      - name: Gerar feed RSS
+        run: python gerar_rss.py
+
+      - name: Salvar XML gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: feed-fluminense
+          path: docs/feeds/fluminense.xml
+          if-no-files-found: error
