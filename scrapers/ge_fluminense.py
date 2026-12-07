@@ -31,11 +31,11 @@ def descobrir_noticias():
         dominio = urlparse(url).hostname
         titulo = link.get_text(" ", strip=True)
 
-       if (
-    dominio == "ge.globo.com"
-    and "/futebol/times/fluminense/noticia/" in url
-    and len(titulo) > 12
-):
+        if (
+            dominio == "ge.globo.com"
+            and "/noticia/" in urlparse(url).path
+            and len(titulo) > 12
+        ):
             noticias[url] = titulo
 
     return noticias
@@ -45,12 +45,17 @@ if __name__ == "__main__":
     try:
         noticias = descobrir_noticias()
 
-        print(f"\nNotícias encontradas: {len(noticias)}\n")
+        print("\nTOTAL DE NOTÍCIAS:", len(noticias))
 
         for url, titulo in noticias.items():
-            print("TÍTULO:", titulo)
+            print("\nTÍTULO:", titulo)
             print("LINK:", url)
             print("-" * 60)
 
     except Exception as erro:
         print("Erro na coleta:", erro)
+        raise
+
+
+
+  
