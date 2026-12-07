@@ -1,12 +1,16 @@
-permissions:
-  contents: write
-name: Testar scraper ge Fluminense
+
+name: Atualizar RSS Pódio Carioca
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
 
 jobs:
-  testar:
+  atualizar:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,14 +25,9 @@ jobs:
       - name: Instalar bibliotecas
         run: pip install -r requirements.txt
 
-      - name: Executar scraper
-        run: python teste_scraper.py
-      
-      - name: Testar leitura da matéria
-        run: python scrapers/teste_materia.py
-
       - name: Gerar feed RSS
         run: python gerar_rss.py
+
       - name: Salvar XML no repositorio
         run: |
           git config user.name "Podio RSS"
@@ -38,7 +37,8 @@ jobs:
             git commit -m "Atualiza RSS Fluminense"
             git push
           )
-      - name: Salvar XML gerado
+
+      - name: Guardar XML como backup
         uses: actions/upload-artifact@v4
         with:
           name: feed-fluminense
