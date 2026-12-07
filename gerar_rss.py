@@ -4,26 +4,43 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-from scrapers.ge_fluminense import descobrir_noticias
+from scrapers.ge_fluminense import descobrir_noticias as noticias_fluminense
+from scrapers.ge_flamengo import descobrir_noticias as noticias_flamengo
 
-def gerar_rss():
-    print("Buscando notícias do ge Fluminense...")
 
-    noticias = descobrir_noticias()
+CLUBES = [
+    {
+        "nome": "Fluminense",
+        "arquivo": "fluminense",
+        "site": "https://ge.globo.com/futebol/times/fluminense/",
+        "coletor": noticias_fluminense
+    },
+    {
+        "nome": "Flamengo",
+        "arquivo": "flamengo",
+        "site": "https://ge.globo.com/futebol/times/flamengo/",
+        "coletor": noticias_flamengo
+    }
+]
+
+
+def gerar_feed(clube):
+    nome = clube["nome"]
+    print(f"\nBuscando notícias do {nome}...")
+
+    noticias = clube["coletor"]()
 
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
 
     ET.SubElement(channel, "title").text = (
-        "ge Fluminense - Pódio Carioca"
+        f"ge {nome} - Pódio Carioca"
     )
 
-    ET.SubElement(channel, "link").text = (
-        "https://ge.globo.com/futebol/times/fluminense/"
-    )
+    ET.SubElement(channel, "link").text = clube["site"]
 
     ET.SubElement(channel, "description").text = (
-        "Últimas notícias do Fluminense encontradas pelo Pódio Carioca"
+        f"Últimas notícias do {nome} encontradas pelo Pódio Carioca"
     )
 
     ET.SubElement(channel, "language").text = "pt-BR"
@@ -50,7 +67,7 @@ def gerar_rss():
 
     os.makedirs("docs/feeds", exist_ok=True)
 
-    arquivo = "docs/feeds/fluminense.xml"
+    arquivo = f"docs/feeds/{clube['arquivo']}.xml"
 
     ET.ElementTree(rss).write(
         arquivo,
@@ -60,6 +77,15 @@ def gerar_rss():
 
     print("Feed gerado:", arquivo)
     print("Total de notícias:", len(noticias))
+
+
+def gerar_rss():
+    for clube in CLUBES:
+        try:
+            gerar_feed(clube)
+        except Exception as erro:
+            print(f"Erro ao gerar feed do {clube['nome']}: {erro}")
+            raise
 
 
 if __name__ == "__main__":
