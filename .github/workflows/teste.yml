@@ -22,3 +22,6 @@ jobs:
 
       - name: Executar scraper
         run: python teste_scraper.py
+      
+      - name: Testar leitura da matéria
+        run: python scrapers/teste_materia.py
