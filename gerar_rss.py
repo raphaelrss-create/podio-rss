@@ -6,6 +6,7 @@ from email.utils import format_datetime
 
 from scrapers.ge_fluminense import descobrir_noticias as noticias_fluminense
 from scrapers.ge_flamengo import descobrir_noticias as noticias_flamengo
+from scrapers.ge_botafogo import descobrir_noticias as noticias_botafogo
 
 
 CLUBES = [
@@ -20,6 +21,12 @@ CLUBES = [
         "arquivo": "flamengo",
         "site": "https://ge.globo.com/futebol/times/flamengo/",
         "coletor": noticias_flamengo
+            },
+            {
+        "nome": "Botafogo",
+        "arquivo": "botafogo",
+        "site": "https://ge.globo.com/futebol/times/botafogo/",
+        "coletor": noticias_botafogo
     }
 ]
 
